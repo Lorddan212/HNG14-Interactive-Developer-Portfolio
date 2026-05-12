@@ -1,0 +1,9 @@
+node_modules
+.svelte-kit
+build
+.vercel
+.netlify
+.wrangler
+.DS_Store
+*.local
+dist

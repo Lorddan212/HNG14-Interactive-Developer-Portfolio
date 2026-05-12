@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Daniel Odion Jegbefumhen">
+  <rect width="64" height="64" rx="14" fill="#020610"/>
+  <path d="M16 42V18h13c7.9 0 13 4.7 13 12s-5.1 12-13 12H16Z" fill="none" stroke="#2aadff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M31 48 49 16" stroke="#4affac" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="47" cy="45" r="4" fill="#f4c05d"/>
+</svg>
