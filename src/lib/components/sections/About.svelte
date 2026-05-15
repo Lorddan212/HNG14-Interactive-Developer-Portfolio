@@ -45,7 +45,7 @@
 
       <div class="mt-8 grid gap-3" use:revealChildren>
         {#each services as service}
-          <div class="flex gap-3 rounded-lg border border-line/15 bg-elevated/30 p-3">
+          <div class="card-hover flex gap-3 rounded-lg border border-line/15 bg-elevated/30 p-3">
             <MonitorSmartphone class="mt-0.5 size-4 shrink-0 text-electric" aria-hidden="true" />
             <p class="text-sm leading-6 text-soft">{service}</p>
           </div>
@@ -54,7 +54,7 @@
     </div>
 
     <div class="grid gap-5" use:revealChildren>
-      <article class="glass rounded-lg p-5 sm:p-6">
+      <article class="glass card-hover rounded-lg p-5 sm:p-6">
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h3 id="about-title" class="text-2xl font-black text-ink">Current profile</h3>
@@ -69,7 +69,7 @@
         </div>
 
         <div class="mt-6 grid gap-4 md:grid-cols-3">
-          <div class="rounded-lg border border-line/15 bg-surface/40 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-surface/40 p-4">
             <BriefcaseBusiness class="mb-3 size-5 text-gold" aria-hidden="true" />
             <p class="font-bold text-ink">Recent work</p>
             <p class="mt-2 text-sm leading-6 text-soft">
@@ -77,7 +77,7 @@
               real-time dashboard builds.
             </p>
           </div>
-          <div class="rounded-lg border border-line/15 bg-surface/40 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-surface/40 p-4">
             <Printer class="mb-3 size-5 text-neon" aria-hidden="true" />
             <p class="font-bold text-ink">Service range</p>
             <p class="mt-2 text-sm leading-6 text-soft">
@@ -85,7 +85,7 @@
               printing service awareness.
             </p>
           </div>
-          <div class="rounded-lg border border-line/15 bg-surface/40 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-surface/40 p-4">
             <Zap class="mb-3 size-5 text-electric" aria-hidden="true" />
             <p class="font-bold text-ink">Working style</p>
             <p class="mt-2 text-sm leading-6 text-soft">
@@ -98,7 +98,7 @@
 
       <div class="grid gap-4 sm:grid-cols-3">
         {#each pillars as pillar}
-          <article class="glass rounded-lg p-5 transition hover:-translate-y-1 hover:border-electric/35">
+          <article class="glass card-hover rounded-lg p-5">
             <svelte:component this={pillar.icon} class="mb-4 size-5 text-neon" aria-hidden="true" />
             <h3 class="text-lg font-black text-ink">{pillar.title}</h3>
             <p class="mt-2 text-sm leading-6 text-soft">{pillar.description}</p>

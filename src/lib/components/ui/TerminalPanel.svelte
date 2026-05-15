@@ -27,7 +27,7 @@
   });
 </script>
 
-<div class={`glass overflow-hidden rounded-lg ${compact ? 'p-3' : 'p-4 sm:p-5'}`}>
+<div class={`glass card-hover overflow-hidden rounded-lg ${compact ? 'p-3' : 'p-4 sm:p-5'}`}>
   <div class="mb-4 flex items-center justify-between border-b border-line/15 pb-3">
     <div class="flex items-center gap-2">
       <span class="size-3 rounded-full bg-red-400"></span>

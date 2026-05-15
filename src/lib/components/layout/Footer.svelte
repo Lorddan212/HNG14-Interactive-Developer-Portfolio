@@ -4,7 +4,7 @@
   import { SITE_MOTTO, SITE_NAME } from '$utils/constants';
 </script>
 
-<footer class="relative z-10 border-t border-line/12 bg-surface/50 py-10">
+<footer class="app-chrome app-footer relative z-10 py-10">
   <div class="section-shell grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
     <div>
       <p class="text-lg font-black text-ink">{SITE_NAME}</p>

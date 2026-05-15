@@ -32,7 +32,7 @@
         </p>
       </div>
 
-      <div class="glass rounded-lg p-4" use:reveal={{ delay: 0.08 }}>
+      <div class="glass card-hover rounded-lg p-4" use:reveal={{ delay: 0.08 }}>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-soft">Projects</p>
@@ -70,11 +70,11 @@
     <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3" use:revealChildren>
       {#each filteredProjects as project (project.slug)}
         <article
-          class="glass group grid overflow-hidden rounded-lg transition duration-300 hover:-translate-y-1 hover:border-electric/35"
+          class="glass card-hover group grid overflow-hidden rounded-lg"
           animate:flip={{ duration: 260 }}
           in:fly={{ y: 16, duration: 220 }}
         >
-          <ProjectVisual {project} dense />
+          <ProjectVisual {project} dense showOverlayDetails={false} />
           <div class="grid gap-4 p-5">
             <div class="flex items-start justify-between gap-4">
               <div>
@@ -90,9 +90,13 @@
 
             <p class="text-sm leading-7 text-soft">{project.description}</p>
 
-            <div class="rounded-lg border border-line/15 bg-surface/35 p-3 text-sm">
-              <p class="font-semibold text-ink">{project.role}</p>
-              <p class="mt-1 text-soft">{project.status}</p>
+            <div class="grid grid-cols-2 gap-2">
+              {#each project.metrics.slice(0, 2) as metric}
+                <div class="card-hover min-w-0 rounded-lg border border-line/15 bg-surface/35 p-3">
+                  <p class="truncate text-[0.68rem] text-soft">{metric.label}</p>
+                  <p class="mt-1 truncate text-sm font-black text-ink">{metric.value}</p>
+                </div>
+              {/each}
             </div>
 
             <div class="flex flex-wrap gap-2">
@@ -122,7 +126,7 @@
     </div>
 
     {#if filteredProjects.length === 0}
-      <div class="mt-8 rounded-lg border border-line/15 bg-elevated/35 p-8 text-center text-soft">
+      <div class="card-hover mt-8 rounded-lg border border-line/15 bg-elevated/35 p-8 text-center text-soft">
         No projects match this category yet.
       </div>
     {/if}
@@ -149,19 +153,19 @@
         <p class="mt-4 leading-8 text-soft">{selectedProject.longDescription}</p>
 
         <div class="mt-6 grid gap-3 sm:grid-cols-2">
-          <div class="rounded-lg border border-line/15 bg-elevated/35 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-elevated/35 p-4">
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-neon">Role</p>
             <p class="mt-2 font-bold text-ink">{selectedProject.role}</p>
           </div>
-          <div class="rounded-lg border border-line/15 bg-elevated/35 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-elevated/35 p-4">
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-neon">Status</p>
             <p class="mt-2 font-bold text-ink">{selectedProject.status}</p>
           </div>
         </div>
 
-        <div class="mt-6 grid gap-3 sm:grid-cols-3">
-          {#each selectedProject.metrics as metric}
-            <div class="rounded-lg border border-line/15 bg-elevated/35 p-4">
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {#each selectedProject.metrics.slice(0, 2) as metric}
+            <div class="card-hover rounded-lg border border-line/15 bg-elevated/35 p-4">
               <p class="text-xs text-soft">{metric.label}</p>
               <p class="mt-1 font-bold text-ink">{metric.value}</p>
             </div>
@@ -169,15 +173,15 @@
         </div>
 
         <div class="mt-6 grid gap-4">
-          <div class="rounded-lg border border-line/15 bg-surface/35 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-surface/35 p-4">
             <h4 class="font-bold text-ink">Challenge</h4>
             <p class="mt-2 text-sm leading-7 text-soft">{selectedProject.challenge}</p>
           </div>
-          <div class="rounded-lg border border-line/15 bg-surface/35 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-surface/35 p-4">
             <h4 class="font-bold text-ink">Approach</h4>
             <p class="mt-2 text-sm leading-7 text-soft">{selectedProject.approach}</p>
           </div>
-          <div class="rounded-lg border border-line/15 bg-surface/35 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-surface/35 p-4">
             <h4 class="font-bold text-ink">Outcome</h4>
             <p class="mt-2 text-sm leading-7 text-soft">{selectedProject.outcome}</p>
           </div>

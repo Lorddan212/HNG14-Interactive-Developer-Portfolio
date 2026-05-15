@@ -33,7 +33,7 @@
               </div>
               <p class="font-mono text-sm text-neon">{item.year}</p>
             </div>
-            <div class="glass rounded-lg p-5 transition hover:-translate-y-1 hover:border-electric/35">
+            <div class="glass card-hover rounded-lg p-5">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <h3 id={index === 0 ? 'timeline-title' : undefined} class="text-xl font-black text-ink">
                   {item.title}

@@ -9,7 +9,7 @@
   let mobileOpen = false;
 </script>
 
-<header class="fixed inset-x-0 top-0 z-40 border-b border-line/10 bg-surface/62 backdrop-blur-xl">
+<header class="app-chrome app-header fixed inset-x-0 top-0 z-40">
   <div class="section-shell flex h-16 items-center justify-between">
     <a class="flex items-center gap-3 rounded-lg" href="/" aria-label={`${SITE_NAME} home`}>
       <span class="grid size-10 place-items-center rounded-lg border border-electric/40 bg-electric/12 font-black text-electric shadow-glow">

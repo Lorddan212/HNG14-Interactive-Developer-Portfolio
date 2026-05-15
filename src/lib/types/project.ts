@@ -31,5 +31,6 @@ export interface Project {
   }[];
   liveUrl: string;
   githubUrl: string;
+  screenshotUrl?: string;
   imageAlt: string;
 }

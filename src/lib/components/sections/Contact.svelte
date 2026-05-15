@@ -58,14 +58,14 @@
       <div class="mt-8 grid gap-3" use:revealChildren>
         {#each socials as social}
           <a
-            class="glass flex items-center justify-between gap-4 rounded-lg p-4 text-soft transition hover:-translate-y-1 hover:border-electric/35 hover:text-ink"
+            class="glass card-hover flex items-center justify-between gap-4 rounded-lg p-4 text-soft"
             href={social.href}
             target={social.href.startsWith('http') ? '_blank' : undefined}
             rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
           >
-            <span>
+            <span class="min-w-0">
               <span class="block font-bold text-ink">{social.label}</span>
-              <span class="text-sm">{social.handle}</span>
+              <span class="break-words text-sm">{social.handle}</span>
             </span>
             {#if social.label === 'WhatsApp'}
               <MessageCircle class="size-5 text-neon" aria-hidden="true" />
@@ -78,7 +78,7 @@
     </div>
 
     <form
-      class="glass rounded-lg p-5 sm:p-6"
+      class="glass card-hover rounded-lg p-5 sm:p-6"
       aria-describedby="contact-feedback"
       onsubmit={(event) => {
         event.preventDefault();

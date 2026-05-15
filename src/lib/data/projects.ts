@@ -35,6 +35,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://dan-automobile.vercel.app/',
     githubUrl: 'https://github.com/Lorddan212/Dan-Automobile',
+    screenshotUrl: '/images/projects/danauto.webp.jpg',
     imageAlt: 'Luxury automobile website interface preview for DanAuto'
   },
   {
@@ -69,6 +70,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://www.dabono-construction.com/',
     githubUrl: 'https://github.com/thinkficial/solid-succotash',
+    screenshotUrl: '/images/projects/dabono-construction.webp.jpg',
     imageAlt: 'Construction company interface preview for Dabono Construction'
   },
   {
@@ -105,6 +107,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://paradize-hair-store.vercel.app/',
     githubUrl: 'https://github.com/Lorddan212/Paradize-Hair-Store',
+    screenshotUrl: '/images/projects/paradize-hair-store.webp.jpg',
     imageAlt: 'Hair vendor website interface preview for Paradize Hair Store'
   },
   {
@@ -139,6 +142,7 @@ export const projects: Project[] = [
     ],
     liveUrl: '/projects/school-management-system/',
     githubUrl: 'https://github.com/Lorddan212/school-management-system',
+    screenshotUrl: '/images/projects/school-management-system.webp.jpg',
     imageAlt: 'School management platform interface preview'
   },
   {
@@ -185,6 +189,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://weather-app-amber-zeta-93.vercel.app/',
     githubUrl: 'https://github.com/Lorddan212/Weather-App',
+    screenshotUrl: '/images/projects/weatherapp.webp.jpg',
     imageAlt: 'Weather application interface preview with forecast and dynamic background'
   },
   {
@@ -231,6 +236,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://hng-14-real-time-data-visualization.vercel.app/',
     githubUrl: 'https://github.com/Lorddan212/HNG14-Real-Time-Data-Visualization',
+    screenshotUrl: '/images/projects/real-time-data-visualization.webp.jpg',
     imageAlt: 'Real-time operations intelligence dashboard interface preview'
   },
   {
@@ -241,7 +247,7 @@ export const projects: Project[] = [
     longDescription:
       'Dan-Wash is a modern multi-page laundry and dry-cleaning website built for Dan-Wash Laundry & Dry Cleaning in Abuja. It was redesigned from a generic landing page into a structured business website with service pages, trust-building content, pricing, gallery presentation, and a booking flow.',
     role: 'Static business website build',
-    status: 'Repository project',
+    status: 'Live frontend project',
     scope: [
       'Home, Services, Why Us, Pricing, Gallery, and Book Us pages',
       'Shared design system with Manrope, Inter, glassy navigation, layered surfaces, and responsive layouts',
@@ -263,10 +269,11 @@ export const projects: Project[] = [
     metrics: [
       { label: 'Role', value: 'Frontend' },
       { label: 'Pages', value: '6' },
-      { label: 'Status', value: 'Repo' }
+      { label: 'Status', value: 'Live' }
     ],
-    liveUrl: '/projects/laundry-website/',
+    liveUrl: 'https://laundry-website-zeta.vercel.app/',
     githubUrl: 'https://github.com/Lorddan212/Laundry-Website',
+    screenshotUrl: '/images/projects/laundry-website.webp.jpg',
     imageAlt: 'Laundry and dry-cleaning business website interface preview for Dan-Wash'
   },
   {
@@ -314,6 +321,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://hng-14-end-to-end-encrypted-app.vercel.app/',
     githubUrl: 'https://github.com/Lorddan212/HNG14-End-to-End-Encrypted-App',
+    screenshotUrl: '/images/projects/whisperbox-e2ee-client.webp.jpg',
     imageAlt: 'End-to-end encrypted messaging client interface preview for WhisperBox'
   },
   {
@@ -350,6 +358,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://hng-14-invoice-management-app.vercel.app/',
     githubUrl: 'https://github.com/Lorddan212/HNG-14-Invoice-Management-App',
+    screenshotUrl: '/images/projects/invoice-management-app.webp.jpg',
     imageAlt: 'Invoice management application interface preview for Daniel J Invoice'
   }
 ];

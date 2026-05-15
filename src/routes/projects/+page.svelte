@@ -31,21 +31,19 @@
 
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       {#each projects as project}
-        <article class="glass overflow-hidden rounded-lg">
-          <ProjectVisual {project} />
+        <article class="glass card-hover overflow-hidden rounded-lg">
+          <ProjectVisual {project} showOverlayDetails={false} />
           <div class="p-5">
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-neon">{project.category}</p>
             <h2 class="mt-2 text-2xl font-black text-ink">{project.title}</h2>
             <p class="mt-3 leading-7 text-soft">{project.longDescription}</p>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
-              <div class="rounded-lg border border-line/15 bg-surface/35 p-3">
-                <p class="text-xs text-soft">Role</p>
-                <p class="mt-1 font-bold text-ink">{project.role}</p>
-              </div>
-              <div class="rounded-lg border border-line/15 bg-surface/35 p-3">
-                <p class="text-xs text-soft">Status</p>
-                <p class="mt-1 font-bold text-ink">{project.status}</p>
-              </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              {#each project.metrics.slice(0, 2) as metric}
+                <div class="card-hover min-w-0 rounded-lg border border-line/15 bg-surface/35 p-3">
+                  <p class="truncate text-xs text-soft">{metric.label}</p>
+                  <p class="mt-1 truncate font-bold text-ink">{metric.value}</p>
+                </div>
+              {/each}
             </div>
             <ul class="mt-4 grid gap-2">
               {#each project.scope.slice(0, 3) as item}

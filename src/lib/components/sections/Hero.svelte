@@ -103,7 +103,7 @@
 
       <div class="mt-10 grid gap-3 sm:grid-cols-3" use:revealChildren>
         {#each stats as stat, index}
-          <div class="glass rounded-lg p-4">
+          <div class="glass card-hover rounded-lg p-4">
             <p class="text-3xl font-black text-ink">{displayed[index]}{stat.suffix}</p>
             <p class="mt-1 text-sm text-soft">{stat.label}</p>
           </div>

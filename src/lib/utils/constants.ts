@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Daniel Odion Jegbefumhen';
 export const SITE_ROLE = 'Frontend Web Developer';
 export const SITE_MOTTO = 'From Pixels to Power to Print — Premium Solutions, End-to-End.';
-export const RESUME_URL = '/resume/daniel-odion-jegbefumhen-resume.pdf';
+export const RESUME_URL = '/resume/Daniel%20Jegbefumhen%20Resume.pdf';
 export const RESUME_FILENAME = 'Daniel-Odion-Jegbefumhen-Resume.pdf';
 
 export const navItems = [

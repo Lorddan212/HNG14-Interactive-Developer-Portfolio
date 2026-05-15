@@ -2,6 +2,6 @@
   export let className = '';
 </script>
 
-<div class={`glass rounded-lg ${className}`}>
+<div class={`glass card-hover rounded-lg ${className}`}>
   <slot />
 </div>

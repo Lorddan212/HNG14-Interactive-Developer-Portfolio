@@ -15,6 +15,7 @@
   --color-gold: 244 192 93;
   --page-bg: #020610;
   --page-grid: rgba(42, 173, 255, 0.075);
+  --chrome-line: rgb(255 255 255 / 0.28);
   --focus-ring: rgba(74, 255, 172, 0.92);
 }
 
@@ -31,6 +32,7 @@
   --color-gold: 164 111 25;
   --page-bg: #f5f8ff;
   --page-grid: rgba(0, 105, 255, 0.08);
+  --chrome-line: rgb(0 0 0 / 0.2);
   --focus-ring: rgba(0, 152, 101, 0.9);
 }
 
@@ -117,6 +119,45 @@ button:disabled {
   backdrop-filter: blur(22px);
 }
 
+.app-chrome {
+  background: rgb(var(--color-surface) / 0.62);
+  backdrop-filter: blur(24px);
+}
+
+.app-header {
+  border-bottom: 1px solid var(--chrome-line);
+}
+
+.app-footer {
+  border-top: 1px solid var(--chrome-line);
+}
+
+.card-hover {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.card-hover:focus-within {
+  border-color: rgb(var(--color-electric) / 0.42);
+  box-shadow:
+    0 24px 80px rgb(0 0 0 / 0.22),
+    0 0 0 1px rgb(var(--color-electric) / 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgb(var(--color-electric) / 0.42);
+    box-shadow:
+      0 26px 90px rgb(0 0 0 / 0.28),
+      0 0 0 1px rgb(var(--color-electric) / 0.12),
+      0 0 34px rgb(var(--color-electric) / 0.12);
+  }
+}
+
 .text-balance {
   text-wrap: balance;
 }
@@ -124,19 +165,32 @@ button:disabled {
 .section-shell {
   position: relative;
   margin-inline: auto;
-  width: min(1180px, calc(100vw - 5rem));
-  max-width: calc(100vw - 5rem);
+  width: min(1180px, calc(100% - 2rem));
+  max-width: min(1180px, calc(100% - 2rem));
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .section-shell {
-    width: min(1180px, calc(100vw - 2rem));
-    max-width: calc(100vw - 2rem);
+    width: min(1180px, calc(100% - 3rem));
+    max-width: min(1180px, calc(100% - 3rem));
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-shell {
+    width: min(1180px, calc(100% - 5rem));
+    max-width: min(1180px, calc(100% - 5rem));
   }
 }
 
 .section-pad {
-  padding-block: clamp(5rem, 10vw, 8rem);
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+@media (max-width: 480px) {
+  .section-pad {
+    padding-block: 3.5rem;
+  }
 }
 
 .aurora-text {
@@ -169,5 +223,9 @@ button:disabled {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
   }
 }

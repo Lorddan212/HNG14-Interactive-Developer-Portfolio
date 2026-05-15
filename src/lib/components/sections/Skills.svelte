@@ -27,7 +27,7 @@
           description="The skill map shows Daniel’s current working strengths across frontend development, tools, UI implementation, technical support, and printing services."
         />
 
-        <div class="relative mt-10 hidden aspect-square max-w-md place-items-center rounded-lg border border-line/15 bg-elevated/28 p-8 lg:grid">
+        <div class="card-hover relative mt-10 hidden aspect-square max-w-md place-items-center rounded-lg border border-line/15 bg-elevated/28 p-8 lg:grid">
           <div class="absolute inset-8 rounded-full border border-electric/20"></div>
           <div class="absolute inset-16 rounded-full border border-neon/15"></div>
           <div class="grid size-32 place-items-center rounded-full border border-gold/30 bg-surface/70 text-center shadow-gold">
@@ -64,7 +64,7 @@
           {/each}
         </div>
 
-        <article class="glass rounded-lg p-5" use:reveal>
+        <article class="glass card-hover rounded-lg p-5" use:reveal>
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p class="font-mono text-xs uppercase tracking-[0.18em] text-neon">Active category</p>
@@ -84,7 +84,7 @@
 
           <div class="mt-6 grid gap-3 sm:grid-cols-2">
             {#each activeGroup.skills as skill}
-              <div class="rounded-lg border border-line/15 bg-surface/45 p-4">
+              <div class="card-hover rounded-lg border border-line/15 bg-surface/45 p-4">
                 <div class="mb-3 flex items-center justify-between gap-3">
                   <div>
                     <h4 class="font-bold text-ink">{skill.name}</h4>

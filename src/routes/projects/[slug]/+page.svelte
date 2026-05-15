@@ -22,10 +22,10 @@
       Projects
     </Button>
 
-    <div class="mt-8 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start">
       <ProjectVisual {project} />
 
-      <article class="glass rounded-lg p-5 sm:p-7">
+      <article class="glass card-hover rounded-lg p-5 sm:p-7">
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-neon">{project.category}</p>
         <h1 class="mt-3 text-balance text-4xl font-black leading-tight text-ink sm:text-5xl">
           {project.title}
@@ -33,19 +33,19 @@
         <p class="mt-5 text-lg leading-9 text-soft">{project.longDescription}</p>
 
         <div class="mt-8 grid gap-3 sm:grid-cols-2">
-          <div class="rounded-lg border border-line/15 bg-elevated/35 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-elevated/35 p-4">
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-neon">Role</p>
             <p class="mt-2 font-bold text-ink">{project.role}</p>
           </div>
-          <div class="rounded-lg border border-line/15 bg-elevated/35 p-4">
+          <div class="card-hover rounded-lg border border-line/15 bg-elevated/35 p-4">
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-neon">Status</p>
             <p class="mt-2 font-bold text-ink">{project.status}</p>
           </div>
         </div>
 
-        <div class="mt-8 grid gap-3 sm:grid-cols-3">
-          {#each project.metrics as metric}
-            <div class="rounded-lg border border-line/15 bg-surface/45 p-4">
+        <div class="mt-8 grid gap-3 sm:grid-cols-2">
+          {#each project.metrics.slice(0, 2) as metric}
+            <div class="card-hover rounded-lg border border-line/15 bg-surface/45 p-4">
               <p class="text-xs text-soft">{metric.label}</p>
               <p class="mt-1 text-lg font-black text-ink">{metric.value}</p>
             </div>
@@ -53,15 +53,15 @@
         </div>
 
         <div class="mt-8 grid gap-4">
-          <section class="rounded-lg border border-line/15 bg-surface/35 p-4">
+          <section class="card-hover rounded-lg border border-line/15 bg-surface/35 p-4">
             <h2 class="text-lg font-black text-ink">Challenge</h2>
             <p class="mt-2 leading-7 text-soft">{project.challenge}</p>
           </section>
-          <section class="rounded-lg border border-line/15 bg-surface/35 p-4">
+          <section class="card-hover rounded-lg border border-line/15 bg-surface/35 p-4">
             <h2 class="text-lg font-black text-ink">Approach</h2>
             <p class="mt-2 leading-7 text-soft">{project.approach}</p>
           </section>
-          <section class="rounded-lg border border-line/15 bg-surface/35 p-4">
+          <section class="card-hover rounded-lg border border-line/15 bg-surface/35 p-4">
             <h2 class="text-lg font-black text-ink">Outcome</h2>
             <p class="mt-2 leading-7 text-soft">{project.outcome}</p>
           </section>
