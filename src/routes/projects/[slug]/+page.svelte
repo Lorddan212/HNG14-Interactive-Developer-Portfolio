@@ -43,8 +43,8 @@
           </div>
         </div>
 
-        <div class="mt-8 grid gap-3 sm:grid-cols-2">
-          {#each project.metrics.slice(0, 2) as metric}
+        <div class="mt-8 grid gap-3 sm:grid-cols-3">
+          {#each project.metrics as metric}
             <div class="card-hover rounded-lg border border-line/15 bg-surface/45 p-4">
               <p class="text-xs text-soft">{metric.label}</p>
               <p class="mt-1 text-lg font-black text-ink">{metric.value}</p>

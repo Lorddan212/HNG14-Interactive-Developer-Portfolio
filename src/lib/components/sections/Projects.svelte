@@ -90,8 +90,8 @@
 
             <p class="text-sm leading-7 text-soft">{project.description}</p>
 
-            <div class="grid grid-cols-2 gap-2">
-              {#each project.metrics.slice(0, 2) as metric}
+            <div class="grid grid-cols-3 gap-2">
+              {#each project.metrics as metric}
                 <div class="card-hover min-w-0 rounded-lg border border-line/15 bg-surface/35 p-3">
                   <p class="truncate text-[0.68rem] text-soft">{metric.label}</p>
                   <p class="mt-1 truncate text-sm font-black text-ink">{metric.value}</p>
@@ -135,8 +135,13 @@
 
 <Modal open={Boolean(selectedProject)} title={selectedProject?.title ?? 'Project'} onClose={() => (selectedProject = null)}>
   {#if selectedProject}
-    <div class="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-      <ProjectVisual project={selectedProject} />
+    <div class="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+      <ProjectVisual
+        project={selectedProject}
+        imageFit="contain"
+        overlayMetricLimit={2}
+        heightOverride="card-hover min-h-[320px] sm:min-h-[380px] lg:min-h-[520px]"
+      />
       <div>
         <div class="flex items-center justify-between gap-4">
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-neon">{selectedProject.category}</p>
@@ -163,8 +168,8 @@
           </div>
         </div>
 
-        <div class="mt-6 grid gap-3 sm:grid-cols-2">
-          {#each selectedProject.metrics.slice(0, 2) as metric}
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          {#each selectedProject.metrics as metric}
             <div class="card-hover rounded-lg border border-line/15 bg-elevated/35 p-4">
               <p class="text-xs text-soft">{metric.label}</p>
               <p class="mt-1 font-bold text-ink">{metric.value}</p>

@@ -4,10 +4,13 @@
   export let project: Project;
   export let dense = false;
   export let showOverlayDetails = true;
+  export let imageFit: 'fill' | 'contain' = 'fill';
+  export let overlayMetricLimit = 2;
+  export let heightOverride = '';
 
   let imageFailed = false;
 
-  $: visibleMetrics = project.metrics.slice(0, 2);
+  $: visibleMetrics = project.metrics.slice(0, overlayMetricLimit);
   $: bars = visibleMetrics.map((metric, index) => ({
     ...metric,
     width: 52 + index * 14
@@ -15,16 +18,20 @@
   $: screenshotUrl = project.screenshotUrl;
   $: if (screenshotUrl) imageFailed = false;
   $: showScreenshot = Boolean(screenshotUrl) && !imageFailed;
+  $: defaultHeightClass = dense
+    ? 'min-h-[280px] sm:min-h-[300px] lg:min-h-[230px]'
+    : 'card-hover min-h-[320px] sm:min-h-[380px] lg:min-h-[450px]';
+  $: heightClass = heightOverride || defaultHeightClass;
 </script>
 
 <div
-  class={`relative overflow-hidden rounded-lg border border-line/15 bg-gradient-to-br ${project.gradient} ${dense ? 'min-h-[260px] sm:min-h-[300px]' : 'card-hover min-h-[340px] sm:min-h-[430px] lg:min-h-[520px]'} p-4`}
+  class={`relative overflow-hidden rounded-lg border border-line/15 bg-gradient-to-br ${project.gradient} ${heightClass} p-4`}
   role={showScreenshot ? undefined : 'img'}
   aria-label={showScreenshot ? undefined : project.imageAlt}
 >
   {#if showScreenshot}
     <img
-      class="absolute inset-0 size-full object-contain object-top"
+      class={`absolute left-0 top-0 h-full w-full object-top ${imageFit === 'contain' ? 'object-contain' : 'object-fill'}`}
       src={screenshotUrl}
       alt={project.imageAlt}
       loading="lazy"
